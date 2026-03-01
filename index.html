@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Gift Nest - Online Gift Delivery Nepal</title>
+<meta name="keywords" content="Gift delivery in Butwal, Birthday gift online Nepal, Surprise gift delivery, Anniversary gift Nepal">
+<meta name="description" content="Gift Nest - Online gift delivery in Nepal with cakes, flowers, chocolates, mugs, candles, balloons, toys, and personalized gifts. Same-day delivery and customization available.">
+
+<style>
+body { font-family: Arial, sans-serif; margin:0; background:#fff5f8; }
+header { background:#ff4e88; color:white; padding:20px; text-align:center; }
+nav { background:#ff6fa3; text-align:center; padding:10px; }
+nav a { color:white; margin:0 10px; text-decoration:none; font-weight:bold; }
+.products { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:20px; padding:20px; }
+.card { background:white; border-radius:10px; padding:15px; box-shadow:0 4px 8px rgba(0,0,0,0.1); }
+.card img { width:100%; height:180px; object-fit:cover; border-radius:8px; }
+.card h3 { margin:10px 0 5px; }
+.card p { margin:5px 0; }
+select, button, input[type="number"] { width:100%; padding:8px; margin-top:5px; border-radius:5px; border:1px solid #ccc; }
+button { background:#ff4e88; color:white; border:none; cursor:pointer; }
+button:hover { background:#ff2c67; }
+.cart { background:white; padding:15px; border-radius:10px; margin:20px; }
+.cart ul { list-style:none; padding:0; }
+.cart li { margin-bottom:10px; }
+footer { background:#ff4e88; color:white; text-align:center; padding:15px; }
+</style>
+</head>
+<body>
+
+<header>
+<h1>🎁 Gift Nest</h1>
+<p>Delivering Smiles Across Nepal</p>
+</header>
+
+<nav>
+<a href="#shop">Shop</a>
+<a href="#cartSection">Cart</a>
+</nav>
+
+<section id="shop" class="products">
+
+<!-- 1- Birthday Cake -->
+<div class="card">
+<img id="cakeImg" src="https://images.unsplash.com/photo-1578985545062-69928b1d9587" alt="Cake">
+<h3>🎂 Birthday Cake</h3>
+<p>Base Price: NPR 1500</p>
+<select id="cakeFlavor" onchange="changeCakeImage()">
+<option value="chocolate">Chocolate (+0)</option>
+<option value="vanilla">Vanilla (+0)</option>
+<option value="redvelvet">Red Velvet (+200)</option>
+<option value="blackforest">Black Forest (+300)</option>
+</select>
+<input type="number" id="cakeQty" value="1" min="1">
+<button onclick="addCake()">Add to Cart</button>
+</div>
+
+<!-- 2- Flower Bouquet -->
+<div class="card">
+<img id="flowerImg" src="https://images.unsplash.com/photo-1526045612212-70caf35c14df" alt="Flowers">
+<h3>💐 Flower Bouquet</h3>
+<p>Base Price: NPR 1000</p>
+<select id="flowerType" onchange="changeFlowerImage()">
+<option value="natural">Natural (+0)</option>
+<option value="artificial">Artificial (-200)</option>
+</select>
+<input type="number" id="flowerQty" value="1" min="1">
+<button onclick="addFlowers()">Add to Cart</button>
+</div>
+
+<!-- 3- Candle -->
+<div class="card">
+<img id="candleImg" src="https://images.unsplash.com/photo-1602874801007-46baf8fbb20d" alt="Candle">
+<h3>🕯️ Scented Candle</h3>
+<p>Base Price: NPR 800</p>
+<select id="candleType" onchange="changeCandleImage()">
+<option value="lavender">Lavender</option>
+<option value="vanilla">Vanilla</option>
+<option value="rose">Rose</option>
+</select>
+<input type="number" id="candleQty" value="1" min="1">
+<button onclick="addCandle()">Add to Cart</button>
+</div>
+
+<!-- 4- Chocolate Box -->
+<div class="card">
+<img src="https://images.unsplash.com/photo-1606312619070-d48b4c652a52" alt="Chocolate Box">
+<h3>🍫 Chocolate Box</h3>
+<p>Price: NPR 800</p>
+<input type="number" id="chocolateQty" value="1" min="1">
+<button onclick="addSimple('Chocolate Box',800,'chocolateQty')">Add to Cart</button>
+</div>
+
+<!-- 5- Gift Hamper -->
+<div class="card">
+<img src="https://images.unsplash.com/photo-1607082349566-187342175e2f" alt="Gift Hamper">
+<h3>🎁 Gift Hamper</h3>
+<p>Price: NPR 2000</p>
+<input type="number" id="hamperQty" value="1" min="1">
+<button onclick="addSimple('Gift Hamper',2000,'hamperQty')">Add to Cart</button>
+</div>
+
+<!-- 6- Customized Mug -->
+<div class="card">
+<img src="https://images.unsplash.com/photo-1514228742587-6b1558fcf93a" alt="Customized Mug">
+<h3>☕ Customized Mug</h3>
+<p>Price: NPR 700</p>
+<input type="number" id="mugQty" value="1" min="1">
+<button onclick="addSimple('Customized Mug',700,'mugQty')">Add to Cart</button>
+</div>
+
+<!-- 7- Keychain -->
+<div class="card">
+<img src="https://images.unsplash.com/photo-1616628182506-0e3f07bba468" alt="Personalized Keychain">
+<h3>🔑 Personalized Keychain</h3>
+<p>Price: NPR 400</p>
+<input type="number" id="keychainQty" value="1" min="1">
+<button onclick="addSimple('Personalized Keychain',400,'keychainQty')">Add to Cart</button>
+</div>
+
+<!-- 8- Photo Frame -->
+<div class="card">
+<img src="https://images.unsplash.com/photo-1583847268964-b28dc8f51f92" alt="Photo Frame">
+<h3>🖼️ Photo Frame</h3>
+<p>Price: NPR 900</p>
+<input type="number" id="frameQty" value="1" min="1">
+<button onclick="addSimple('Photo Frame',900,'frameQty')">Add to Cart</button>
+</div>
+
+<!-- 9- Balloons -->
+<div class="card">
+<img src="https://images.unsplash.com/photo-1616629625941-0d61bafafde5" alt="Balloons">
+<h3>🎈 Celebration Balloons</h3>
+<p>Price: NPR 500</p>
+<select id="balloonColor">
+<option value="gold">Gold</option>
+<option value="silver">Silver</option>
+<option value="rose">Rose Gold</option>
+</select>
+<input type="number" id="balloonQty" value="1" min="1">
+<button onclick="addSimple('Balloons',500,'balloonQty')">Add to Cart</button>
+</div>
+
+<!-- 10- Plush Teddy -->
+<div class="card">
+<img src="https://images.unsplash.com/photo-1606813905856-6b48d66b91f2" alt="Plush Teddy">
+<h3>🧸 Plush Teddy</h3>
+<p>Price: NPR 1200</p>
+<input type="number" id="teddyQty" value="1" min="1">
+<button onclick="addSimple('Plush Teddy',1200,'teddyQty')">Add to Cart</button>
+</div>
+
+<!-- 11- Soft Toy Set -->
+<div class="card">
+<img src="https://images.unsplash.com/photo-1616628968396-d1b2e9a354a6" alt="Soft Toy Set">
+<h3>🧸 Soft Toy Set</h3>
+<p>Price: NPR 1500</p>
+<input type="number" id="toyQty" value="1" min="1">
+<button onclick="addSimple('Soft Toy Set',1500,'toyQty')">Add to Cart</button>
+</div>
+
+<!-- 12- Bottle -->
+<div class="card">
+<img src="https://images.unsplash.com/photo-1585238342029-7b332dfdf9f0" alt="Water Bottle">
+<h3>🥤 Personalized Bottle</h3>
+<p>Price: NPR 900</p>
+<input type="number" id="bottleQty" value="1" min="1">
+<button onclick="addSimple('Personalized Bottle',900,'bottleQty')">Add to Cart</button>
+</div>
+
+<!-- 13- Doll -->
+<div class="card">
+<img src="https://images.unsplash.com/photo-1616629052111-f6b4c1738f2d" alt="Doll">
+<h3>🪆 Doll</h3>
+<p>Price: NPR 1000</p>
+<input type="number" id="dollQty" value="1" min="1">
+<button onclick="addSimple('Doll',1000,'dollQty')">Add to Cart</button>
+</div>
+
+<!-- 14- Custom Cushion -->
+<div class="card">
+<img src="https://images.unsplash.com/photo-1588330896495-bd7f83b2d1d7" alt="Custom Cushion">
+<h3>🛋️ Customized Cushion</h3>
+<p>Price: NPR 1100</p>
+<input type="number" id="cushionQty" value="1" min="1">
+<button onclick="addSimple('Custom Cushion',1100,'cushionQty')">Add to Cart</button>
+</div>
+
+<!-- 15- Greeting Card -->
+<div class="card">
+<img src="https://images.unsplash.com/photo-1603241173775-48a1a8c8d159" alt="Greeting Card">
+<h3>💌 Greeting Card</h3>
+<p>Price: NPR 300</p>
+<input type="number" id="cardQty" value="1" min="1">
+<button onclick="addSimple('Greeting Card',300,'cardQty')">Add to Cart</button>
+</div>
+
+<!-- 16- Balloons Set -->
+<div class="card">
+<img src="https://images.unsplash.com/photo-1616629625941-0d61bafafde5" alt="Balloons Set">
+<h3>🎈 Balloons Set (20 pcs)</h3>
+<p>Price: NPR 500</p>
+<input type="number" id="balloonSetQty" value="1" min="1">
+<button onclick="addSimple('Balloons Set',500,'balloonSetQty')">Add to Cart</button>
+</div>
+
+<!-- 17- Cake + Flowers Combo -->
+<div class="card">
+<img src="https://images.unsplash.com/photo-1616628691796-3c6f2e9fae6c" alt="Cake and Flowers Combo">
+<h3>🎂 + 💐 Cake & Flowers Combo</h3>
+<p>Price: NPR 2500</p>
+<input type="number" id="comboQty" value="1" min="1">
+<button onclick="addSimple('Cake & Flowers Combo',2500,'comboQty')">Add to Cart</button>
+</div>
+
+<!-- 18- Chocolate + Balloon Combo -->
+<div class="card">
+<img src="https://images.unsplash.com/photo-1606312619070-d48b4c652a52" alt="Chocolate & Balloon Combo">
+<h3>🍫 + 🎈 Chocolate & Balloon Combo</h3>
+<p>Price: NPR 1200</p>
+<input type="number" id="chocoBalloonQty" value="1" min="1">
+<button onclick="addSimple('Chocolate & Balloon Combo',1200,'chocoBalloonQty')">Add to Cart</button>
+</div>
+
+<!-- 19- Mug + Candle Combo -->
+<div class="card">
+<img src="https://images.unsplash.com/photo-1514228742587-6b1558fcf93a" alt="Mug & Candle">
+<h3>☕ + 🕯 Mug & Candle Combo</h3>
+<p>Price: NPR 1300</p>
+<input type="number" id="mugCandleQty" value="1" min="1">
+<button onclick="addSimple('Mug & Candle Combo',1300,'mugCandleQty')">Add to Cart</button>
+</div>
+
+<!-- 20- Keychain + Balloon Combo -->
+<div class="card">
+<img src="https://images.unsplash.com/photo-1616628182506-0e3f07bba468" alt="Keychain & Balloon">
+<h3>🔑 + 🎈 Keychain & Balloon Combo</h3>
+<p>Price: NPR 700</p>
+<input type="number" id="keyBalloonQty" value="1" min="1">
+<button onclick="addSimple('Keychain & Balloon Combo',700,'keyBalloonQty')">Add to Cart</button>
+</div>
+
+<!-- 21- Photo Frame + Candle Combo -->
+<div class="card">
+<img src="https://images.unsplash.com/photo-1583847268964-b28dc8f51f92" alt="Photo Frame & Candle">
+<h3>🖼️ + 🕯 Photo Frame & Candle Combo</h3>
+<p>Price: NPR 1400</p>
+<input type="number" id="frameCandleQty" value="1" min="1">
+<button onclick="addSimple('Photo Frame & Candle Combo',1400,'frameCandleQty')">Add to Cart</button>
+</div>
+
+<!-- 22- Teddy + Mug Combo -->
+<div class="card">
+<img src="https://images.unsplash.com/photo-1606813905856-6b48d66b91f2" alt="Teddy & Mug">
+<h3>🧸 + ☕ Teddy & Mug Combo</h3>
+<p>Price: NPR 1600</p>
+<input type="number" id="teddyMugQty" value="1" min="1">
+<button onclick="addSimple('Teddy & Mug Combo',1600,'teddyMugQty')">Add to Cart</button>
+</div>
+
+<!-- 23- Balloon + Cake Combo -->
+<div class="card">
+<img src="https://images.unsplash.com/photo-1616628691796-3c6f2e9fae6c" alt="Balloon & Cake Combo">
+<h3>🎈 + 🎂 Balloon & Cake Combo</h3>
+<p>Price: NPR 2200</p>
+<input type="number" id="balloonCakeQty" value="1" min="1">
+<button onclick="addSimple('Balloon & Cake Combo',2200,'balloonCakeQty')">Add to Cart</button>
+</div>
+
+<!-- 24- Chocolate + Mug Combo -->
+<div class="card">
+<img src="https://images.unsplash.com/photo-1606312619070-d48b4c652a52" alt="Chocolate & Mug Combo">
+<h3>🍫 + ☕ Chocolate & Mug Combo</h3>
+<p>Price: NPR 1500</p>
+<input type="number" id="chocoMugQty" value="1" min="1">
+<button onclick="addSimple('Chocolate & Mug Combo',1500,'chocoMugQty')">Add to Cart</button>
+</div>
+
+<!-- 25- Ultimate Surprise Gift Box -->
+<div class="card">
+<img src="https://images.unsplash.com/photo-1607082349566-187342175e2f" alt="Ultimate Surprise Box">
+<h3>🎁 Ultimate Surprise Gift Box</h3>
+<p>Price: NPR 3000</p>
+<input type="number" id="ultimateQty" value="1" min="1">
+<button onclick="addSimple('Ultimate Surprise Gift Box',3000,'ultimateQty')">Add to Cart</button>
+</div>
+
+</section>
+
+<section id="cartSection" class="cart">
+<h2>🛒 Your Cart</h2>
+<ul id="cartList"></ul>
+<h3>Total: NPR <span id="totalPrice">0</span></h3>
+
+<h3>Custom Message</h3>
+<textarea id="customMsg" placeholder="Write your message..." rows="3" style="width:100%;"></textarea><br><br>
+
+<label><input type="checkbox" id="sameDay"> Same Day Delivery (+NPR 300)</label><br><br>
+
+<label>Payment Method:
+<select id="paymentMethod">
+<option>eSewa</option>
+<option>Cash on Delivery (COD)</option>
+</select>
+</label><br><br>
+
+<button onclick="checkout()">Checkout</button>
+</section>
+
+<footer>
+<p>© 2026 Gift Nest | Gift Delivery in Nepal | Cakes, Flowers, Chocolates & More</p>
+</footer>
+
+<script>
+let cart = [];
+let total = 0;
+
+function addToCart(name, price, qty){
+    qty = Number(qty);
+    cart.push({name:name, price:price, qty:qty});
+    total += price*qty;
+    updateCart();
+}
+
+function updateCart(){
+    let list = document.getElementById("cartList");
+    list.innerHTML = "";
+    cart.forEach(item=>{
+        let li = document.createElement("li");
+        li.textContent = ${item.name} x${item.qty} - NPR ${item.price*item.qty};
+        list.appendChild(li);
+    });
+    document.getElementById("totalPrice").textContent = total;
+}
+
+// Cake, flower, candle image functions
+function changeCakeImage(){
+    let flavor = document.getElementById("cakeFlavor").value;
+    let img = document.getElementById("cakeImg");
+    if(flavor=="vanilla") img.src="https://images.unsplash.com/photo-1599785209707-28b09b6c2e27";
+    else if(flavor=="redvelvet") img.src="https://images.unsplash.com/photo-1605478900067-4f1f4f94a3e1";
+    else if(flavor=="blackforest") img.src="https://images.unsplash.com/photo-1602976680052-6f7f2a6ad203";
+    else img.src="https://images.unsplash.com/photo-1578985545062-69928b1d9587";
+}
+function addCake(){
+    let flavor = document.getElementById("cakeFlavor").value;
+    let qty
+
+photo-1578985545062-69928b1d9587
